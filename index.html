@@ -84,6 +84,8 @@ h1,h2,h3{font-family:var(--display);font-stretch:108%;letter-spacing:-.01em;text
 main{padding-block:20px 120px}
 .demo{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;background:var(--green-soft);border:1px solid color-mix(in srgb,var(--green) 25%,var(--line));border-radius:12px;padding:10px 14px;font-size:13.5px;margin-bottom:18px}
 .demo b{font-weight:700}
+.pie{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 16px;margin-top:28px;font-size:13px;color:var(--muted);text-align:center}
+.pie a{color:inherit}
 .demo .pins{display:flex;flex-wrap:wrap;gap:6px}
 .demo .pin{font-family:var(--mono);font-size:12.5px;background:var(--surface);border:1px solid var(--line);border-radius:7px;padding:2px 7px}
 .demo .sp{flex:1}
@@ -345,6 +347,7 @@ textarea.inp{min-height:84px;resize:vertical}
     <button class="linkbtn small" id="resetDemo" type="button">Reiniciar demo</button>
   </div>
   <div id="view"></div>
+  <footer class="pie"><button class="linkbtn" type="button" data-act="legal">Información legal</button><b>SGM Control de obra 2026</b><span><b>© <a href="https://kreavance.es" target="_blank" rel="noopener">KREAVANCE</a> · Creación y desarrollo</b></span></footer>
 </main>
 
 <nav class="nav" aria-label="Secciones"><div class="in" id="nav"></div></nav>
@@ -712,7 +715,7 @@ function punchChips(p,kind){if(!p)return'';const z=ZONE[p.zone]||['',''];const s
 function vFichajes(){
   const rows=filtered();const total=rows.reduce((a,f)=>a+worked(f),0);
   let last='';
-  return `<div class="head"><div><h2>Historial de fichajes</h2><p>Registro diario de jornada con hora real, obra y comprobación de ubicación y horario. Se conserva cuatro años (art. 34.9 del Estatuto de los Trabajadores).</p></div><button class="btn" data-act="csv">${ic('down')}Exportar CSV</button></div>
+  return `<div class="head"><div><h2>Historial de fichajes</h2><p>Registro diario de jornada con hora real, obra y comprobación de ubicación y horario. La ley obliga a conservarlo cuatro años (art. 34.9 del Estatuto de los Trabajadores). En esta demostración se guarda solo en este navegador: exporta el CSV o descarga una copia cifrada para conservarlo.</p></div><button class="btn" data-act="csv">${ic('down')}Exportar CSV</button></div>
   <div class="filters">
     <div class="field"><label for="fl_emp">Empleado</label><select class="inp" id="fl_emp"><option value="">Todo el equipo</option>${S.emps.map(e=>`<option value="${e.id}" ${U.filt.emp===e.id?'selected':''}>${esc(e.name)}</option>`).join('')}</select></div>
     <div class="field"><label for="fl_obra">Obra</label><select class="inp" id="fl_obra"><option value="">Todas las obras</option>${S.obras.map(o=>`<option value="${o.id}" ${U.filt.obra===o.id?'selected':''}>${esc(o.name)}</option>`).join('')}</select></div>
@@ -897,7 +900,7 @@ function vFichar(){
      ${stale.map(s=>`<div class="state warn">${ic('alert','style="width:22px;height:22px;color:var(--amber);flex:none"')}<div style="flex:1"><b>Tu salida sigue pendiente</b><div class="small">Entrada del ${fShort(s.in.t)} a las ${hm(s.in.t)}. Si olvidaste la hora de salida, solicita una corrección para que Sergio revise la hora real.</div></div><button class="btn sm" data-kfix="${s.id}">Solicitar corrección</button></div>`).join('')}
      ${!o&&!f?'<div class="err" style="margin-bottom:12px">Asigna una obra al empleado antes de fichar.</div>':''}
      <button class="cta ${f?'out':''}" data-kx="${f?'out':'in'}" ${!o&&!f?'disabled':''}>${ic(f?'logout':'login')}${f?'Fichar salida':'Fichar entrada'}</button>
-     <p class="hint" style="text-align:center;margin:12px 0 0">Al fichar se solicita tu ubicación una sola vez para comprobar la zona de trabajo. Si falla o estás fuera de zona u horario, podrás indicar el motivo.</p>
+     <p class="hint" style="text-align:center;margin:12px 0 0">Al fichar se solicita tu ubicación una sola vez para comprobar la zona de trabajo. Si falla o estás fuera de zona u horario, podrás indicar el motivo. En esta demostración la ubicación no sale de este dispositivo.</p>
      ${pend.length?`<div style="margin-top:14px"><span class="chip info">${pend.length} corrección${pend.length>1?'es':''} pendiente${pend.length>1?'s':''} de revisión</span></div>`:''}
      <div style="margin-top:22px"><div class="sec-t"><h3 style="font-size:15px">Mis últimos fichajes</h3><button class="btn sm ghost" data-kfix="">${ic('edit')}Solicitar una corrección</button></div>
       <div class="list card" style="box-shadow:none">${mine.length?mine.map(x=>`<div class="li"><div class="main"><div class="name" style="text-transform:capitalize">${fShort(x.in.t)}</div><div class="sub">${esc(obraById(x.obra)?.name||'')}</div></div><span class="num">${hm(x.in.t)} → ${x.out?hm(x.out.t):'—'}</span>${needsReview(x)?'<span class="chip warn">Revisión</span>':x.review?'<span class="chip ok">Revisado</span>':''}</div>`).join(''):'<div class="empty">Aún no tienes fichajes.</div>'}</div></div>
@@ -1019,6 +1022,9 @@ async function enablePush(){
   }catch(e){toast('Este navegador no permite avisos aquí. Instala la app en el móvil para recibirlos.',true)}
 }
 
+/* ───────────── Información legal (versión y fecha: subirlas si cambia algo importante) ───────────── */
+const LEGAL_TXT='<p class="hint" style="margin:0">Versión 1 · 02-12-2026</p><section><h3 style="font-size:16px;margin-bottom:4px">Qué es</h3><p>Demostración de la app de control de obra y fichajes creada por KREAVANCE para Construcciones SGM. Las personas, obras y fichajes que trae son de ejemplo. Todavía no sirve como registro oficial de jornada.</p></section><section><h3 style="font-size:16px;margin-bottom:4px">Aviso legal</h3><p>Creación y desarrollo: KREAVANCE · <a href="https://kreavance.es" target="_blank" rel="noopener">kreavance.es</a> · contacto@kreavance.es. El nombre, el logotipo y el símbolo de SGM pertenecen a Construcciones SGM. El diseño y el código son de KREAVANCE; no se permite copiarlos ni distribuirlos sin autorización por escrito.</p></section><section><h3 style="font-size:16px;margin-bottom:4px">Privacidad</h3><p>La demostración no tiene servidor: lo que escribes y los fichajes de prueba se guardan solo en este navegador y nadie más los ve. Al fichar, el navegador te pide la ubicación una sola vez para compararla con la zona de la obra; se guarda con el fichaje en este dispositivo y no se envía a ningún sitio. Puedes borrarlo todo con «Reiniciar demo» o borrando los datos de este sitio en el navegador. No escribas datos reales de personas.</p><p>La página está alojada en GitHub Pages (GitHub, EE. UU.) y descarga los tipos de letra de Google Fonts (Google, EE. UU.); los dos reciben la dirección IP del dispositivo. Los botones que abren Google Maps solo lo hacen si los pulsas. Para cualquier duda sobre tus datos, escribe a contacto@kreavance.es; también puedes reclamar ante la Agencia Española de Protección de Datos (aepd.es).</p></section><section><h3 style="font-size:16px;margin-bottom:4px">Cookies</h3><p>No usa cookies ni analítica ni publicidad. Solo guarda en el navegador (almacenamiento local) los datos de la demostración y si prefieres el modo claro u oscuro, que es lo imprescindible para que funcione.</p></section><section><h3 style="font-size:16px;margin-bottom:4px">Condiciones de uso</h3><p>Es una demostración para conocer la app. Para usarla como registro oficial de jornada hace falta la versión con servidor, que conserve los fichajes cuatro años y los ponga a disposición de cada trabajador, de sus representantes y de la Inspección de Trabajo (art. 34.9 del Estatuto de los Trabajadores), e informe antes a cada trabajador del uso de la ubicación. Se aplica la ley española.</p></section>';
+
 /* ───────────── Panel lateral ───────────── */
 let lastFocus=null;
 function sheet(title,body){lastFocus=document.activeElement;$('#layer').innerHTML=`<div class="scrim" id="scrim"><div class="sheet" role="dialog" aria-modal="true" aria-label="${esc(title)}"><header><h3>${esc(title)}</h3><button class="iconbtn" type="button" id="closeSheet" aria-label="Cerrar">${ic('x')}</button></header><div class="body">${body}</div></div></div>`;
@@ -1061,6 +1067,7 @@ document.addEventListener('click',async ev=>{
     case 'newEmp':return empForm();
     case 'editEmp':return empForm(empById(d.id));
     case 'clearF':U.filt.emp='';U.filt.obra='';return render();
+    case 'legal':return sheet('Información legal',LEGAL_TXT);
     case 'csv':{const t=csv();offerFile(`sgm-registro-jornada-${dkey(new Date())}.csv`,t,'text/csv;charset=utf-8');return copyText(t,'CSV preparado y copiado al portapapeles')}
     case 'push':return enablePush();
     case 'pushOff':S.cfg.push=false;save();render();return toast('Avisos desactivados');

@@ -15,6 +15,12 @@ La app de presupuestos y facturas de SGM está en el repositorio `krea-sgm` (htt
 
 PIN de prueba: Miguel 1234 · David 2345 · Antonio 3456. Los datos de ejemplo se renuevan cada día y las pruebas se guardan solo en el navegador de cada persona.
 
+## Licencias de terceros
+
+- Tipos de letra Archivo, Public Sans y JetBrains Mono: SIL Open Font License 1.1 (Google Fonts).
+- Logotipo de SGM: de Construcciones SGM, usado para su propia app.
+- No usa librerías de JavaScript de terceros.
+
 ## Archivos
 
 - `index.html`, `manifest.webmanifest`, iconos y `logo.webp`: la app que se publica.
