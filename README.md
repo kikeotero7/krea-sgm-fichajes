@@ -17,7 +17,7 @@ PIN de prueba: Miguel 1234 · David 2345 · Antonio 3456. Los datos de ejemplo s
 
 ## Licencias de terceros
 
-- Tipos de letra Archivo, Public Sans y JetBrains Mono: SIL Open Font License 1.1 (Google Fonts).
+- Tipos de letra Archivo, Public Sans y JetBrains Mono: SIL Open Font License 1.1, servidos desde `fonts/` (con su licencia en `fonts/OFL-*.txt`).
 - Logotipo de SGM: de Construcciones SGM, usado para su propia app.
 - No usa librerías de JavaScript de terceros.
 
@@ -25,4 +25,6 @@ PIN de prueba: Miguel 1234 · David 2345 · Antonio 3456. Los datos de ejemplo s
 
 - `index.html`, `manifest.webmanifest`, iconos y `logo.webp`: la app que se publica.
 - `app.src.html`: código fuente. Después de editarlo, ejecuta `python3 build.py` para regenerar `index.html` (y `preview.html`, la versión con el logo incrustado).
+- `fonts/`: letras de la app (no se cargan de Google).
+- `FUNCIONES.md`: ficha del proyecto y estado de alta.
 - `portafolio/`: ficha del proyecto y capturas para enseñar a clientes.
